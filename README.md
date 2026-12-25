@@ -12,11 +12,13 @@
 |------|--------|----------|
 | 1. 軌跡 | 死區與游標瞬移 | 線應連續平滑；斷線 = 死區；紅色段 = 速度突變異常 |
 | 2. 九宮格 | 每個區域的左右鍵點按 | 左右鍵各 9/9（含四角）才算全過 |
-| 3. Force Touch | 壓力感應層 | 壓力條平滑上升、越過白線觸發用力點按 |
+| 3. Force Touch | 壓力感應層 | 壓力條平滑上升、越過標記線觸發用力點按 |
 | 4. 雙指捲動 | 平滑度與慣性 | 捲動跟手、慣性平滑減速 |
 | 5. 捏合手勢 | 多指獨立追蹤 | 方塊即時跟隨縮放旋轉 |
 
 做完按「複製測試結果」，JSON 會複製到剪貼簿（並下載備份），可貼給 AI 或維修人員判讀。
+
+介面深淺主題自動跟隨系統外觀（`prefers-color-scheme`），深色為預設設計、淺色完整支援。
 
 ### 判讀基準
 
@@ -49,6 +51,8 @@ Five interactive checks covering the five failure modes of a MacBook trackpad. T
 | 5. Pinch gestures | Independent multi-finger tracking | Square follows zoom/rotate in real time |
 
 When done, press "Copy results": a JSON report is copied to the clipboard (and downloaded) — paste it to an AI or a technician.
+
+The UI follows your system appearance automatically (`prefers-color-scheme`) — dark is the primary design, light fully supported.
 
 ### Interpretation baseline
 
