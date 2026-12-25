@@ -78,4 +78,4 @@ npm run coverage   # coverage with 80% line threshold
 npm run build      # tsc + vite build → dist/
 ```
 
-Stack: Vite + TypeScript (strict) + Vitest. Detection algorithms live in `src/core/` as pure functions; panels in `src/panels/` are thin DOM layers; `src/i18n/` holds the zh-TW/en dictionaries.
+Stack: Vite + TypeScript (strict) + Vitest. Detection algorithms live in `src/core/` as pure functions; panels in `src/panels/` are thin DOM layers; `src/i18n/` holds the zh-TW/en/ja dictionaries.
