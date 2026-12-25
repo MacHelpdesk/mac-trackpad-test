@@ -8,6 +8,8 @@
 
 五關互動測試，檢查 MacBook 觸控板的五種故障模式。典型情境：買賣二手機驗機、進水後確認功能、日常「游標怪怪的」疑難排解。
 
+本工具屬於 [MacHelpdesk](https://github.com/MacHelpdesk/mac-helpdesk) 系列。
+
 | 關卡 | 測什麼 | 怎麼判讀 |
 |------|--------|----------|
 | 1. 軌跡 | 死區與游標瞬移 | 線應連續平滑；斷線 = 死區；紅色段 = 速度突變異常 |
@@ -39,6 +41,8 @@
 ## English
 
 Five interactive checks covering the five failure modes of a MacBook trackpad. Typical uses: inspecting a second-hand machine, verifying function after a liquid spill, or diagnosing a cursor that "feels off".
+
+This tool is part of the [MacHelpdesk](https://github.com/MacHelpdesk/mac-helpdesk) series.
 
 | Check | Target | Pass criteria |
 |-------|--------|---------------|
