@@ -1,4 +1,4 @@
-import { applyI18n, getLocale, setLocale, t, isLocale, LOCALES, localeNames } from './i18n';
+import { applyI18n, getLocale, setLocale, syncDocumentLang, t, isLocale, LOCALES, localeNames } from './i18n';
 import type { Capabilities } from './support';
 import { Session, buildExport, isDeviceType } from './core/session';
 import { mountTrail } from './panels/trail';
@@ -8,6 +8,7 @@ import { mountScroll } from './panels/scroll';
 import { mountPinch } from './panels/pinch';
 
 export function renderApp(root: HTMLElement, session: Session, caps: Capabilities): void {
+  syncDocumentLang();
   root.innerHTML = `
     <header>
       <div>
@@ -59,6 +60,7 @@ export function renderApp(root: HTMLElement, session: Session, caps: Capabilitie
   langSelect.addEventListener('change', () => {
     if (!isLocale(langSelect.value)) return; // options 由 LOCALES 生成，此守衛防未來 DOM 漂移
     setLocale(langSelect.value);
+    syncDocumentLang();
     applyI18n(document);
     langSelect.setAttribute('aria-label', t('langSelectLabel'));
     deviceSelect.setAttribute('aria-label', t('deviceSelectLabel'));

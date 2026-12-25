@@ -111,7 +111,7 @@ export const strings: Record<Locale, Strings> = {
     leftLabel: '左', rightLabel: '右', dblLabel: 'ダブルクリック',
     dblPass: '合格', dblPending: '未実施（任意のマスをダブルクリック）',
     forceTitle: '3. Force Touch 感圧',
-    forceHint: '下のバーを押したまま、徐々に力を加えてください：バーは滑らかに上昇し、白線を超えると強めのクリック（触覚フィードバック）が発動します。数値が飛ぶ、または白線に届かない場合＝感圧レイヤーの異常。',
+    forceHint: '下のバーを押したまま、徐々に力を加えてください：バーは滑らかに上昇し、マーカー線を超えると強めのクリック（触覚フィードバック）が発動します。数値が飛ぶ、またはマーカー線に届かない場合＝感圧レイヤーの異常。',
     forceNowLabel: '現在', forceMaxLabel: '最大', forceClickLabel: '強めのクリック',
     forceClickDone: '作動 ✓', forceClickPending: '未検出',
     scrollTitle: '4. 2本指スクロール — 滑らかさと慣性',

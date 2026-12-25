@@ -38,6 +38,9 @@ export function setLocale(l: Locale): void {
 
 export function t(key: keyof Strings): string { return strings[current][key]; }
 
+// 頁面語言標示要跟介面語言一致：瀏覽器用它選漢字字形，朗讀軟體用它選語音。
+export function syncDocumentLang(): void { document.documentElement.lang = current; }
+
 export function applyI18n(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n as keyof Strings);
