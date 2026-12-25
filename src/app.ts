@@ -26,6 +26,7 @@ export function renderApp(root: HTMLElement, session: Session, caps: Capabilitie
       </div>
     </header>
     <p id="device-note" class="hint" data-i18n="deviceMagicNote" hidden>${t('deviceMagicNote')}</p>
+    <p id="device-keep-note" class="hint" role="status" data-i18n="deviceKeepNote" hidden>${t('deviceKeepNote')}</p>
     ${caps.touchDevice ? `<div class="banner" data-i18n="touchBanner">${t('touchBanner')}</div>` : ''}
     <section id="panel-trail"></section>
     <section id="panel-grid"></section>
@@ -47,12 +48,14 @@ export function renderApp(root: HTMLElement, session: Session, caps: Capabilitie
 
   const deviceSelect = root.querySelector('#device-select') as HTMLSelectElement;
   const deviceNote = root.querySelector('#device-note') as HTMLElement;
+  const keepNote = root.querySelector('#device-keep-note') as HTMLElement;
   deviceSelect.value = session.deviceType;
   deviceNote.hidden = session.deviceType !== 'magic'; // 初始與 session 同步（verify #3 R1）
   deviceSelect.addEventListener('change', () => {
     if (!isDeviceType(deviceSelect.value)) return;
     session.deviceType = deviceSelect.value;
     deviceNote.hidden = deviceSelect.value !== 'magic';
+    keepNote.hidden = !session.hasReadings; // 不自動清除：測完才發現選錯的人要能改標註
   });
 
   const langSelect = root.querySelector('#lang-select') as HTMLSelectElement;

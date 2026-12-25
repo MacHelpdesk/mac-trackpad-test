@@ -13,6 +13,7 @@ export const localeNames: Record<Locale, string> = {
 export interface Strings {
   pageTitle: string; pageSubtitle: string; langSelectLabel: string; touchBanner: string;
   deviceSelectLabel: string; deviceBuiltin: string; deviceMagic: string; deviceMagicNote: string;
+  deviceKeepNote: string;
   trailTitle: string; trailHint: string;
   hzLabel: string; maxJumpLabel: string; jumpCountLabel: string; clearBtn: string;
   gridTitle: string; gridHint: string;
@@ -36,7 +37,8 @@ export const strings: Record<Locale, Strings> = {
     deviceSelectLabel: '檢測裝置',
     deviceBuiltin: '內建觸控板',
     deviceMagic: '巧控板（Magic Trackpad）',
-    deviceMagicNote: '藍牙外接觸控板的事件頻率可能低於內建板（120Hz 上限不適用），判讀時以標註的裝置類型為準。',
+    deviceMagicNote: '藍牙外接觸控板的事件頻率可能低於內建板，目前還沒有實測的健康範圍：不要單獨用 90–120 Hz 判定異常，判讀時以標註的裝置類型為準。',
+    deviceKeepNote: '頁面上已經有測試數據。切換裝置不會清除它們，匯出時會全部標成目前選的裝置。要改測另一塊觸控板，請先重新整理頁面。',
     trailTitle: '1. 軌跡測試 — 找死區與跳動',
     trailHint: '單指掃滿整個觸控板表面，來回蓋滿。畫出的線應該連續平滑：斷線 = 死區。紅色線段 = 速度突變異常（這一步超過 50px 且是前一步的 3 倍以上）——快滑不會誤標，出現紅色代表游標從平順移動中突然瞬移。',
     hzLabel: '事件頻率', maxJumpLabel: '最大單步跳距', jumpCountLabel: '異常跳點', clearBtn: '清除重畫',
@@ -69,7 +71,8 @@ export const strings: Record<Locale, Strings> = {
     deviceSelectLabel: 'Device under test',
     deviceBuiltin: 'Built-in trackpad',
     deviceMagic: 'Magic Trackpad',
-    deviceMagicNote: 'Bluetooth external trackpads may report events below the built-in 120Hz cap — interpret results against the labeled device type.',
+    deviceMagicNote: 'Bluetooth external trackpads may report events below the built-in 120Hz cap. There is no measured healthy range yet, so do not judge by 90–120 Hz alone; interpret results against the labeled device type.',
+    deviceKeepNote: 'This page already has readings. Switching the device keeps them, and the export labels all of them with the device selected now. To test a different trackpad, reload the page first.',
     trailTitle: '1. Trail — dead zones & cursor jumps',
     trailHint: 'Sweep one finger across the whole trackpad surface until covered. The line should be continuous and smooth: a gap = dead zone. Red segments = velocity anomalies (a step over 50px and 3× the previous step) — fast swipes are not flagged; red means the cursor teleported mid-motion.',
     hzLabel: 'Event rate', maxJumpLabel: 'Max step', jumpCountLabel: 'Anomalies', clearBtn: 'Clear',
@@ -102,7 +105,8 @@ export const strings: Record<Locale, Strings> = {
     deviceSelectLabel: '検査デバイス',
     deviceBuiltin: '内蔵トラックパッド',
     deviceMagic: 'Magic Trackpad',
-    deviceMagicNote: 'Bluetooth 接続の外付けトラックパッドはイベントレートが内蔵の上限 120Hz を下回ることがあります。判定はデバイス種別の表記を前提にしてください。',
+    deviceMagicNote: 'Bluetooth 接続の外付けトラックパッドはイベントレートが内蔵の上限 120Hz を下回ることがあります。正常範囲の実測値はまだないため、90〜120 Hz だけで異常と判断せず、デバイス種別の表記を前提に判定してください。',
+    deviceKeepNote: 'このページにはすでに測定データがあります。デバイスを切り替えても消えず、エクスポート時はすべて現在選択中のデバイスとして記録されます。別のトラックパッドを検査する場合は、先にページを再読み込みしてください。',
     trailTitle: '1. 軌跡テスト — デッドゾーンとカーソル飛び',
     trailHint: '指1本でトラックパッド全面をまんべんなくなぞってください。線は連続して滑らかなはずです：途切れ＝デッドゾーン。赤い線分＝速度異常（1回の移動量が50pxを超え、直前の3倍以上）——素早いスワイプは誤検出されません。赤が出たら、カーソルが突然飛んだ証拠です。',
     hzLabel: 'イベントレート', maxJumpLabel: '最大移動量', jumpCountLabel: '異常数', clearBtn: 'クリア',

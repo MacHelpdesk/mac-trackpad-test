@@ -26,6 +26,13 @@ export class Session {
   deviceType: DeviceType = 'builtin';
   private readonly skippedSet = new Set<PanelId>();
 
+  /** 任一關已有讀數。切換裝置類型時用來提醒：先前的數據會改標成新選的裝置。 */
+  get hasReadings(): boolean {
+    return this.trail.maxHz > 0 || this.grid.left.some(Boolean) || this.grid.right.some(Boolean)
+      || this.grid.doubleClick || this.force.maxForce > 0 || this.force.forceClick
+      || this.scroll.events > 0 || this.pinch.fired;
+  }
+
   markSkipped(id: PanelId): void { this.skippedSet.add(id); }
   get skipped(): PanelId[] { return [...this.skippedSet]; }
 }

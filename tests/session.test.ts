@@ -56,6 +56,22 @@ describe('Session / buildExport', () => {
     expect(out['裝置類型']).toBe('magic');
   });
 
+  it.each<[string, (s: Session) => void]>([
+    ['軌跡', (s) => { s.trail.maxHz = 60; }],
+    ['左鍵', (s) => { s.grid.left[8] = true; }],
+    ['右鍵', (s) => { s.grid.right[0] = true; }],
+    ['雙擊', (s) => { s.grid.doubleClick = true; }],
+    ['壓力', (s) => { s.force.maxForce = 0.2; }],
+    ['用力點按', (s) => { s.force.forceClick = true; }],
+    ['捲動', (s) => { s.scroll.events = 1; }],
+    ['手勢', (s) => { s.pinch.fired = true; }]
+  ])('hasReadings：%s 有讀數就成立', (_name, fill) => {
+    const s = new Session();
+    expect(s.hasReadings).toBe(false);
+    fill(s);
+    expect(s.hasReadings).toBe(true);
+  });
+
   it('language 欄位跟隨 meta（ja 案例，verify R1 覆蓋缺口）', () => {
     const out = buildExport(new Session(), { ...META, language: 'ja' }) as Record<string, any>;
     expect(out['language']).toBe('ja');
