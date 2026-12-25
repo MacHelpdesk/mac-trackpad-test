@@ -23,6 +23,67 @@ describe('renderApp', () => {
     expect(session.skipped.sort()).toEqual(['force', 'pinch']);
   });
 
+  it('裝置選單：預設 builtin、切 magic 寫入 session 並顯示藍牙提示', () => {
+    const root = document.createElement('div');
+    document.body.appendChild(root);
+    const session = new Session();
+    renderApp(root, session, { forceTouch: true, gesture: true, touchDevice: false });
+    const device = root.querySelector('#device-select') as HTMLSelectElement;
+    expect(device).not.toBeNull();
+    expect(device.value).toBe('builtin');
+    expect(session.deviceType).toBe('builtin');
+    const note = root.querySelector('#device-note') as HTMLElement;
+    expect(note.hidden).toBe(true);
+
+    device.value = 'magic';
+    device.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(session.deviceType).toBe('magic');
+    expect(note.hidden).toBe(false);
+
+    device.value = 'builtin';
+    device.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(session.deviceType).toBe('builtin');
+    expect(note.hidden).toBe(true);
+  });
+
+  it('已有數據時切換裝置：保留數據並提醒會改標成新裝置；沒有數據時不提醒', () => {
+    setLocale('zh-TW');
+    const root = document.createElement('div');
+    document.body.appendChild(root);
+    const session = new Session();
+    renderApp(root, session, { forceTouch: true, gesture: true, touchDevice: false });
+    const device = root.querySelector('#device-select') as HTMLSelectElement;
+    const keep = root.querySelector('#device-keep-note') as HTMLElement;
+    const choose = (v: string) => { device.value = v; device.dispatchEvent(new Event('change', { bubbles: true })); };
+
+    choose('magic');
+    expect(keep.hidden).toBe(true);
+    choose('builtin');
+
+    root.querySelector('.trail-canvas')!.dispatchEvent(new MouseEvent('mousemove', { clientX: 5, clientY: 5 }));
+    const before = session.trail.maxHz;
+    expect(before).toBeGreaterThan(0);
+    choose('magic');
+    expect(keep.hidden).toBe(false);
+    expect(session.trail.maxHz).toBe(before);
+
+    const lang = root.querySelector('#lang-select') as HTMLSelectElement;
+    const zh = keep.textContent;
+    lang.value = 'en';
+    lang.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(keep.textContent).not.toBe(zh);
+  });
+
+  it('render 前已選 magic：選單與提示初始狀態同步（verify #3 R1 blocking）', () => {
+    const root = document.createElement('div');
+    document.body.appendChild(root);
+    const session = new Session();
+    session.deviceType = 'magic';
+    renderApp(root, session, { forceTouch: true, gesture: true, touchDevice: false });
+    expect((root.querySelector('#device-select') as HTMLSelectElement).value).toBe('magic');
+    expect((root.querySelector('#device-note') as HTMLElement).hidden).toBe(false);
+  });
+
   it('觸控裝置顯示 banner', () => {
     const root = document.createElement('div');
     document.body.appendChild(root);
