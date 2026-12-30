@@ -6,6 +6,8 @@ body {
   padding: 24px; max-width: 900px; margin: 0 auto;
 }
 header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.selects { display: flex; gap: 8px; flex-shrink: 0; }
+@media (max-width: 600px) { header { flex-wrap: wrap; } }
 h1 { font-size: 22px; margin-bottom: 4px; }
 .sub { color: #98989f; font-size: 13px; }
 .lang-btn {

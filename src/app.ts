@@ -15,8 +15,8 @@ export function renderApp(root: HTMLElement, session: Session, caps: Capabilitie
         <h1 data-i18n="pageTitle">${t('pageTitle')}</h1>
         <p class="sub" data-i18n="pageSubtitle">${t('pageSubtitle')}</p>
       </div>
-      <div style="display: flex; gap: 8px; flex-shrink: 0;">
-        <select id="device-select" class="lang-btn" aria-label="${t('deviceSelectLabel')}">
+      <div class="selects">
+        <select id="device-select" class="lang-btn" autocomplete="off" aria-label="${t('deviceSelectLabel')}">
           <option value="builtin" data-i18n="deviceBuiltin">${t('deviceBuiltin')}</option>
           <option value="magic" data-i18n="deviceMagic">${t('deviceMagic')}</option>
         </select>

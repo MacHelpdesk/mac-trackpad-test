@@ -84,6 +84,13 @@ describe('renderApp', () => {
     expect((root.querySelector('#device-note') as HTMLElement).hidden).toBe(false);
   });
 
+  it('裝置選單不讓瀏覽器還原舊的選擇：還原不會觸發 change，畫面會和匯出的裝置不一致', () => {
+    const root = document.createElement('div');
+    document.body.appendChild(root);
+    renderApp(root, new Session(), { forceTouch: true, gesture: true, touchDevice: false });
+    expect((root.querySelector('#device-select') as HTMLSelectElement).getAttribute('autocomplete')).toBe('off');
+  });
+
   it('觸控裝置顯示 banner', () => {
     const root = document.createElement('div');
     document.body.appendChild(root);
