@@ -2,6 +2,15 @@ import { deltaStats } from './stats';
 
 export type PanelId = 'trail' | 'grid' | 'force' | 'scroll' | 'pinch';
 
+// 本工具使用的標準瀏覽器輸入事件無法可靠辨識觸控板型號（PointerEvent 回報 "mouse"）；
+// WebHID / Web Bluetooth 需使用者授權且非 Safari／跨瀏覽器可用，不能作為自動偵測方案，
+// 故由使用者自選；影響判讀端對事件頻率上限的預期（藍牙外接觸控板可能低於內建 120Hz）。
+export type DeviceType = 'builtin' | 'magic';
+
+export function isDeviceType(value: string): value is DeviceType {
+  return value === 'builtin' || value === 'magic';
+}
+
 export interface JumpRecord { xPct: number; yPct: number; distPx: number }
 
 export class Session {
@@ -14,7 +23,15 @@ export class Session {
   readonly force = { maxForce: 0, forceClick: false };
   readonly scroll = { events: 0, deltas: [] as number[] };
   readonly pinch = { fired: false, lastScale: 1, lastRotation: 0 };
+  deviceType: DeviceType = 'builtin';
   private readonly skippedSet = new Set<PanelId>();
+
+  /** 任一關已有讀數。切換裝置類型時用來提醒：先前的數據會改標成新選的裝置。 */
+  get hasReadings(): boolean {
+    return this.trail.maxHz > 0 || this.grid.left.some(Boolean) || this.grid.right.some(Boolean)
+      || this.grid.doubleClick || this.force.maxForce > 0 || this.force.forceClick
+      || this.scroll.events > 0 || this.pinch.fired;
+  }
 
   markSkipped(id: PanelId): void { this.skippedSet.add(id); }
   get skipped(): PanelId[] { return [...this.skippedSet]; }
@@ -32,6 +49,7 @@ export function buildExport(s: Session, meta: ExportMeta): Record<string, unknow
     browser: meta.browser,
     language: meta.language,
     skipped: s.skipped,
+    裝置類型: s.deviceType,
     軌跡: {
       最大事件頻率Hz: s.trail.maxHz,
       最大單步跳距px: Math.round(s.trail.maxJumpPx),

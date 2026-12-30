@@ -20,10 +20,10 @@
 
 ### 判讀基準
 
-- 事件頻率：健康值約 90–120 Hz（120 為硬體上限）
+- 事件頻率：**內建觸控板**健康值約 90–120 Hz（120 為硬體上限）。**巧控板（Magic Trackpad）**目前尚無實測健康範圍：藍牙連線下事件頻率可能低於內建板，因此不應單獨以 90–120 Hz 判定異常——判讀時以匯出 JSON 的 `裝置類型` 欄位（頁面右上角自選）為準，並與同型號樣本比較。同一次開啟頁面只測一塊觸控板：切換選單不會清除先前的數據，要改測另一塊請先重新整理頁面
 - 異常跳點：0 個為正常；紅色代表游標從平順移動中瞬移（快滑不會誤標）
 - 九宮格：左右鍵各 9/9
-- 壓力：最大值應能超過 1.0 並觸發用力點按（量程上限約 3.0）
+- 壓力：最大值應能超過 1.0 並觸發用力點按（量程上限約 3.0）；這是內建觸控板的基準，巧控板尚無實測值
 - 進水腐蝕型故障常延遲出現，建議數週後複測
 
 ### 為什麼需要 Safari
@@ -52,10 +52,10 @@ When done, press "Copy results": a JSON report is copied to the clipboard (and d
 
 ### Interpretation baseline
 
-- Event rate: ~90–120 Hz is healthy (120 is the hardware cap)
+- Event rate: **built-in trackpad** ~90–120 Hz is healthy (120 is the hardware cap). **Magic Trackpad**: no empirically measured healthy range yet — over Bluetooth it may report below the built-in cap, so do not judge it by 90–120 Hz alone. Interpret against the exported `裝置類型` (device type) field (selectable at the top right) and compare against samples of the same model. Test one trackpad per page load: switching the selector keeps earlier readings, so reload the page before testing another one
 - Anomalies: 0 is normal; red means the cursor teleported mid-motion (fast swipes are not flagged)
 - Grid: 9/9 for both left and right clicks
-- Pressure: max should exceed 1.0 and trigger a force click (range tops out near 3.0)
+- Pressure: max should exceed 1.0 and trigger a force click (range tops out near 3.0); this baseline is for the built-in trackpad, the Magic Trackpad has no measured value yet
 - Corrosion damage from liquid often develops late — retest after a few weeks
 
 ### Why Safari
