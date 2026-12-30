@@ -56,3 +56,6 @@ button {
   width: 60px; height: 60px; background: #0a84ff; border-radius: 12px;
   display: flex; align-items: center; justify-content: center; font-size: 11px;
 }
+
+/* 日文介面用日文字形，不用 PingFang TC 的繁中字形。 */
+body:lang(ja) { font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
